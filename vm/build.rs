@@ -2,8 +2,7 @@ use std::{env, fs::write, path::PathBuf};
 
 fn main() {
     println!("cargo:rerun-if-changed=script.ld");
-    // `cargo ledger build <device>` passes `--cfg=ledger_device="<device>"`: on the built-in
-    // targets, `target_os` is `none` for every device.
+    // `cargo ledger build <device>` passes `--cfg=ledger_device="<device>"`
     let device = env::var("CARGO_CFG_LEDGER_DEVICE")
         .expect("CARGO_CFG_LEDGER_DEVICE not set: build with `cargo ledger build <device>`");
     let raw_heap_size = env::var("HEAP_SIZE").unwrap();

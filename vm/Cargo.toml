@@ -13,7 +13,7 @@ postcard = { version = "1.1.1", default-features = false, features = ["alloc"] }
 ledger_device_sdk = { version = "1.47.1", features = ["debug", "nano_nbgl", "io_new", "sys", "app_io_stack"] }
 
 zeroize = "1.8.1"
-hex-literal = "0.4.1"
+hex-literal = { version = "0.4.1", optional = true }
 subtle = { version = "2.6.1", default-features = false }
 
 [profile.release]
@@ -38,7 +38,7 @@ trace_all = ["trace", "trace_cpu", "trace_ecalls", "trace_pages"]
 
 trace_colors = []       # if tracing features are enabled, prints them with colors to the console
 
-run_tests = []  # Run the test suite instead of the app
+run_tests = ["dep:hex-literal"]  # Run the test suite instead of the app
 
 [package.metadata.ledger]
 builtin_target = true

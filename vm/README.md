@@ -47,7 +47,7 @@ cargo ledger check flex       # quick check
 cargo ledger clippy flex -- -- -Dwarnings
 ```
 
-The binary is written to `target/<device>/release/app-vanadium`. A plain `cargo build` does not work: `cargo ledger` passes the `ledger_device` cfg that selects the device-specific code, so use `#[cfg(ledger_device = "...")]` (never `target_os`) for any new device-specific code.
+The binary is written to `target/<device>/release/app-vanadium`. A plain `cargo build` does not work: `cargo ledger` passes the `ledger_device` cfg that selects the device-specific code, so use `#[cfg(ledger_device = "...")]` for any new device-specific code.
 
 ## Emulator
 
