@@ -49,35 +49,35 @@ use ux_handler::*;
 
 const VENDOR_ID: u16 = 0x2C97; // Ledger vendor ID
 
-#[cfg(target_os = "nanox")]
+#[cfg(ledger_device = "nanox")]
 mod device_props {
     pub const PRODUCT_ID: u16 = 0x40;
     pub const SCREEN_WIDTH: u16 = 128;
     pub const SCREEN_HEIGHT: u16 = 64;
 }
 
-#[cfg(target_os = "nanosplus")]
+#[cfg(ledger_device = "nanosplus")]
 mod device_props {
     pub const PRODUCT_ID: u16 = 0x50;
     pub const SCREEN_WIDTH: u16 = 128;
     pub const SCREEN_HEIGHT: u16 = 64;
 }
 
-#[cfg(target_os = "stax")]
+#[cfg(ledger_device = "stax")]
 mod device_props {
     pub const PRODUCT_ID: u16 = 0x60;
     pub const SCREEN_WIDTH: u16 = 400;
     pub const SCREEN_HEIGHT: u16 = 672;
 }
 
-#[cfg(target_os = "flex")]
+#[cfg(ledger_device = "flex")]
 mod device_props {
     pub const PRODUCT_ID: u16 = 0x70;
     pub const SCREEN_WIDTH: u16 = 480;
     pub const SCREEN_HEIGHT: u16 = 600;
 }
 
-#[cfg(target_os = "apex_p")]
+#[cfg(ledger_device = "apex_p")]
 mod device_props {
     pub const PRODUCT_ID: u16 = 0x80;
     pub const SCREEN_WIDTH: u16 = 300;
@@ -85,13 +85,13 @@ mod device_props {
 }
 
 #[cfg(not(any(
-    target_os = "nanox",
-    target_os = "nanosplus",
-    target_os = "stax",
-    target_os = "flex",
-    target_os = "apex_p"
+    ledger_device = "nanox",
+    ledger_device = "nanosplus",
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
 )))]
-compile_error!("Unsupported target OS. Only nanox, nanosplus, stax, and flex are supported.");
+compile_error!("Unsupported device. Only nanox, nanosplus, stax, flex and apex_p are supported.");
 
 use device_props::*;
 

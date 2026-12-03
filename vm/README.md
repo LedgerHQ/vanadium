@@ -37,6 +37,18 @@ By using Ledger's own developer tools [Docker image](https://github.com/LedgerHQ
 
 We recommend not to run the Vanadium app from the VSCode extension. Instead, install the Speculos emulator locally.
 
+## Build from the command line
+
+The app is built for the built-in Rust targets (`thumbv6m-none-eabi` for Nano X, `thumbv8m.main-none-eabi` for the other devices) with [cargo-ledger](https://github.com/LedgerHQ/ledger-device-rust-sdk/tree/master/cargo-ledger) 1.17.0 or later, which ships with the [ledger-app-builder](https://github.com/LedgerHQ/ledger-app-builder) images:
+
+```bash
+cargo ledger build flex       # or nanox, nanosplus, stax, apex_p
+cargo ledger check flex       # quick check
+cargo ledger clippy flex -- -- -Dwarnings
+```
+
+The binary is written to `target/<device>/release/app-vanadium`. A plain `cargo build` does not work: `cargo ledger` passes the `ledger_device` cfg that selects the device-specific code, so use `#[cfg(ledger_device = "...")]` (never `target_os`) for any new device-specific code.
+
 ## Emulator
 
 After downloading the binaries or building, you can run the app directly on the [Speculos emulator](https://github.com/LedgerHQ/speculos). For example, if you build the app for Flex:

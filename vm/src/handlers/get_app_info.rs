@@ -32,36 +32,36 @@ pub fn handler_get_app_info(
 }
 
 fn get_device_model() -> &'static str {
-    #[cfg(target_os = "nanox")]
+    #[cfg(ledger_device = "nanox")]
     {
         "Nano X"
     }
-    #[cfg(target_os = "nanosplus")]
+    #[cfg(ledger_device = "nanosplus")]
     {
         "Nano S Plus"
     }
-    #[cfg(target_os = "flex")]
+    #[cfg(ledger_device = "flex")]
     {
         "Flex"
     }
-    #[cfg(target_os = "stax")]
+    #[cfg(ledger_device = "stax")]
     {
         "Stax"
     }
-    #[cfg(target_os = "apex_p")]
+    #[cfg(ledger_device = "apex_p")]
     {
         "Nano Gen5"
     }
 
     #[cfg(not(any(
-        target_os = "nanox",
-        target_os = "nanosplus",
-        target_os = "flex",
-        target_os = "stax",
-        target_os = "apex_p"
+        ledger_device = "nanox",
+        ledger_device = "nanosplus",
+        ledger_device = "flex",
+        ledger_device = "stax",
+        ledger_device = "apex_p"
     )))]
     {
-        compile_error!("Unsupported target OS");
+        compile_error!("Unsupported device");
         unreachable!()
     }
 }

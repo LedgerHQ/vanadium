@@ -10,7 +10,7 @@ serde = {version="1.0.192", default-features = false, features = ["derive"]}
 hex = { version = "0.4.3", default-features = false }
 numtoa = "0.2.4"
 postcard = { version = "1.1.1", default-features = false, features = ["alloc"] }
-ledger_device_sdk = { version = "1.44.0", features = ["debug", "nano_nbgl", "io_new", "sys", "app_io_stack"] }
+ledger_device_sdk = { version = "1.47.1", features = ["debug", "nano_nbgl", "io_new", "sys", "app_io_stack"] }
 
 zeroize = "1.8.1"
 hex-literal = "0.4.1"
@@ -41,6 +41,7 @@ trace_colors = []       # if tracing features are enabled, prints them with colo
 run_tests = []  # Run the test suite instead of the app
 
 [package.metadata.ledger]
+builtin_target = true
 curve = ["secp256k1", "slip21"]
 flags = "0x10"  # DERIVE_MASTER
 path = [""]
@@ -63,6 +64,6 @@ icon = "icons/vanadium_40x40.gif"
 icon = "icons/vanadium_32x32_bw.png"
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("stax", "flex", "apex_p", "nanos", "nanox", "nanosplus"))'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ledger_device, values("stax", "flex", "apex_p", "nanox", "nanosplus"))'] }
 
 [workspace]

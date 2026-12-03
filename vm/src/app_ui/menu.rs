@@ -21,9 +21,9 @@ static VERSION: &str = concat!(env!("CARGO_PKG_VERSION"), "\0");
 static AUTHOR: &str = concat!(env!("CARGO_PKG_AUTHORS"), "\0");
 
 /// Static strings for the confirmation dialog
-#[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+#[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
 static CONFIRM_MESSAGE: &[u8] = b"Uninstall V-Apps?\0";
-#[cfg(not(any(target_os = "nanosplus", target_os = "nanox")))]
+#[cfg(not(any(ledger_device = "nanosplus", ledger_device = "nanox")))]
 static CONFIRM_MESSAGE: &[u8] = b"Uninstall all V-Apps?\0";
 
 static CONFIRM_SUBMESSAGE: &[u8] = b"This will uninstall all registered V-Apps.\0";
@@ -34,13 +34,13 @@ static UNINSTALL_SUCCESS: &[u8] = b"All V-Apps\nuninstalled\0";
 
 static BAR_TOKENS: [u8; 1] = [TOKEN_UNINSTALL_VAPPS];
 
-#[cfg(target_os = "apex_p")]
+#[cfg(ledger_device = "apex_p")]
 static VANADIUM_ICON: NbglGlyph =
     NbglGlyph::from_include(include_gif!("icons/vanadium_48x48_bw.gif", NBGL));
-#[cfg(any(target_os = "stax", target_os = "flex"))]
+#[cfg(any(ledger_device = "stax", ledger_device = "flex"))]
 static VANADIUM_ICON: NbglGlyph =
     NbglGlyph::from_include(include_gif!("icons/vanadium_64x64.gif", NBGL));
-#[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+#[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
 static VANADIUM_ICON: NbglGlyph =
     NbglGlyph::from_include(include_gif!("icons/vanadium_14x14.gif", NBGL));
 

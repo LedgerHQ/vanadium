@@ -3,7 +3,7 @@ pub trait ToIconDetails {
     fn to_icon_details(&self) -> *const nbgl_icon_details_t;
 }
 
-#[cfg(any(target_os = "stax", target_os = "flex"))]
+#[cfg(any(ledger_device = "stax", ledger_device = "flex"))]
 mod large_screen {
     use super::*;
     use ledger_device_sdk::sys::{nbgl_icon_details_t, NBGL_BPP_4};
@@ -37,7 +37,7 @@ mod large_screen {
     }
 }
 
-#[cfg(target_os = "apex_p")]
+#[cfg(ledger_device = "apex_p")]
 mod apex_screen {
     use super::*;
     use ledger_device_sdk::sys::{nbgl_icon_details_t, NBGL_BPP_4};
@@ -71,7 +71,7 @@ mod apex_screen {
     }
 }
 
-#[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+#[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
 mod small_screen {
     use super::*;
     use ledger_device_sdk::sys::{nbgl_icon_details_t, NBGL_BPP_1};
