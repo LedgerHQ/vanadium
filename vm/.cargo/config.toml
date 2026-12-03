@@ -1,9 +1,3 @@
-[target.nanosplus]
-runner = "speculos -a=1 --model=nanosp"
-
-[build]
-target = "nanosplus"
-
 [env]
 # The value of CUSTOM_IO_APDU_BUFFER_SIZE needs to be compatible with the MAX_APDU_DATA_SIZE
 # constant, taking into account the overhead for APDU headers

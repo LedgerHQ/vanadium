@@ -24,13 +24,13 @@ pub fn handler_register_vapp(
 
     manifest.validate().map_err(|_| AppSW::IncorrectData)?; // ensure manifest is valid
 
-    #[cfg(any(target_os = "stax", target_os = "flex"))]
+    #[cfg(any(ledger_device = "stax", ledger_device = "flex"))]
     const VANADIUM_ICON: NbglGlyph =
         NbglGlyph::from_include(include_gif!("icons/vanadium_64x64.gif", NBGL));
-    #[cfg(any(target_os = "apex_p"))]
+    #[cfg(any(ledger_device = "apex_p"))]
     const VANADIUM_ICON: NbglGlyph =
         NbglGlyph::from_include(include_gif!("icons/vanadium_48x48.gif", NBGL));
-    #[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+    #[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
     const VANADIUM_ICON: NbglGlyph =
         NbglGlyph::from_include(include_gif!("icons/vanadium_16x16.gif", NBGL));
 
