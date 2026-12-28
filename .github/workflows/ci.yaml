@@ -73,7 +73,7 @@ jobs:
     with:
       upload_app_binaries_artifact: "vanadium_binaries"
       builder: ledger-app-builder
-      cargo_ledger_build_args: "--features blind_registration"
+      features: "blind_registration"
 
   # build a custom binary for the Vanadium VM app only for the tests
   build_vanadium_app_for_tests:
@@ -82,7 +82,7 @@ jobs:
     with:
       upload_app_binaries_artifact: "vanadium_binaries_for_tests"
       builder: ledger-app-builder
-      cargo_ledger_build_args: "--features run_tests"
+      features: "run_tests"
 
   # build a custom binary for the Vanadium VM with metrics and blind_registration enabled
   # this allows to collect useful metrics during benchmarks
@@ -92,7 +92,7 @@ jobs:
     with:
       upload_app_binaries_artifact: "vanadium_binaries_for_benchmarks"
       builder: ledger-app-builder
-      cargo_ledger_build_args: "--features metrics,blind_registration"
+      features: "metrics blind_registration"
 
 
   # Build and run benchmark testcases on speculos
